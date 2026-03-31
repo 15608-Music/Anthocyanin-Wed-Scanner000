@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Anthocyanin Web Scanner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Anthocyanin Web Scanner</h1>
+  </header>
+
+  <main>
+    <section id="camera-section">
+      <video id="video" autoplay playsinline></video>
+      <canvas id="capture" hidden></canvas>
+      <div id="controls">
+        <button id="btn-scan">Scan Color Strip</button>
+        <label>
+          Food type:
+          <select id="food-type">
+            <option value="strawberry" data-shelf="5">Strawberry</option>
+            <option value="blueberry" data-shelf="7">Blueberry</option>
+            <option value="tomato" data-shelf="10">Tomato</option>
+          </select>
+        </label>
+        <label>
+          Storage temp °C:
+          <input id="temp" type="number" value="4" step="0.5" />
+        </label>
+      </div>
+    </section>
+
+    <section id="result">
+      <h2>Result</h2>
+      <div id="color-preview"></div>
+      <p>RGB: <span id="rgb">-</span></p>
+      <p>Lab: <span id="lab">-</span></p>
+      <p>Freshness Index: <strong id="freshness">-</strong></p>
+      <p>Days remaining: <strong id="days">-</strong></p>
+      <button id="btn-trace">Show Traceability</button>
+      <div id="trace"></div>
+    </section>
+
+    <section id="history">
+      <h3>Scans</h3>
+      <ul id="scan-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <small>Demo — ไม่ใช่ระบบผลิตภัณฑ์สมบูรณ์</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
